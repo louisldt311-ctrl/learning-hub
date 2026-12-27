@@ -3,127 +3,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Learning Hub — English · Chinese · AI · Finance</title>
+  <title>Asteroid B-612 — The Little Hermit's Learning Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class' };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; }</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+<body class="theme-night min-h-screen flex flex-col relative">
 
-  <!-- Top Bar -->
-  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-lg shadow-sm">🧭</div>
+  <!-- Sticky Topbar -->
+  <header class="topbar sticky top-0 z-20 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <img src="assets/hermit-prince.jpg" alt="Little Hermit" class="w-9 h-9 rounded-full object-cover ring-2 ring-amber-300/60 shadow-sm">
         <div>
-          <h1 class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-none">Learning Hub</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Kho học tập cá nhân (Private) — 4 trụ cột</p>
+          <span class="font-display font-bold text-base tracking-tight text-amber-200 dark:text-amber-200 leading-none block">B-612 Learning Hub</span>
+          <span class="text-[11px] muted-text block mt-0.5">The Little Hermit • 4 Planets</span>
         </div>
-      </div>
-      <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">🌙</button>
+      </a>
+      <button onclick="toggleTheme()" id="theme-btn" title="Đổi bầu trời Đêm / Ngày" class="px-3 py-1.5 rounded-full text-xs font-bold border border-amber-300/30 bg-amber-300/10 hover:bg-amber-300/20 transition-colors">✨</button>
     </div>
   </header>
 
-  <!-- Main Portal Grid -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-10 space-y-8">
-    <div class="space-y-2">
-      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Chọn mảng muốn học hôm nay</h2>
-      <p class="text-sm text-slate-500 dark:text-slate-400">Gom gọn 4 chủ đề chính vào 1 nơi — tự thêm link, bài học và ghi chú dần theo từng mục.</p>
-    </div>
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12 space-y-10">
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <!-- Hero Section with Floating Chibi Mascot -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-4 text-center md:text-left order-2 md:order-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400/15 border border-amber-300/30 text-amber-300">
+          <span>🌹</span> Private Sanctuary • 4 Folders
+        </span>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
+          Hành tinh học tập của <span class="text-amber-400">Hoàng tử Ẩn sĩ</span>
+        </h1>
+        <p class="sub-text text-sm sm:text-base leading-relaxed max-w-xl mx-auto md:mx-0">
+          “Chỉ có trái tim mới nhìn thấy rõ; những điều cốt lõi vốn ẩn mình giữa các vì sao.” — Ghé thăm 4 hành tinh kiến thức nhỏ của riêng bạn hôm nay.
+        </p>
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+          <a href="https://louisldt311-ctrl.github.io/english-shadowing-hub/" target="_blank" rel="noopener" class="btn-gold px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
+            <span>🎧</span> Mở Shadowing Hub v3.4 AI
+          </a>
+          <a href="#planets" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-amber-300/30 hover:bg-amber-300/10 transition-colors">
+            Khám phá 4 thư mục ↓
+          </a>
+        </div>
+      </div>
 
-      <!-- 1. English -->
-      <a href="english/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-2xl">🇬🇧</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Active</span>
-          </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Học Tiếng Anh</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Shadowing Hub v3.4 AI (YouTube song ngữ, Dịch & Phản biện, Sổ từ vựng, Chấm Speaking & Body Language).</p>
-          </div>
+      <div class="md:col-span-5 flex justify-center order-1 md:order-2">
+        <div class="lantern-halo float-mascot w-60 sm:w-72 aspect-square rounded-full overflow-hidden ring-2 ring-amber-300/35 shadow-2xl">
+          <img src="assets/hermit-prince.jpg" alt="Chibi Hermit Little Prince Mascot" class="w-full h-full object-cover">
         </div>
-        <div class="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
-          <span>Mở mục Tiếng Anh</span>
-          <span class="group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </a>
+      </div>
+    </section>
 
-      <!-- 2. Chinese -->
-      <a href="chinese/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center text-2xl">🇨🇳</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Starter</span>
-          </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">Học Tiếng Trung</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Khung lưu trữ HSK, Pinyin, 4 thanh điệu, từ vựng chữ Hán, video luyện nghe & ghi chú hàng ngày.</p>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400">
-          <span>Mở mục Tiếng Trung</span>
-          <span class="group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </a>
+    <!-- 4 Folder Planets Grid -->
+    <section id="planets" class="space-y-4">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">
+          <span>🪐</span> 4 Thư mục Hành tinh
+        </h2>
+        <span class="text-xs muted-text font-semibold">Bấm vào từng hành tinh để mở</span>
+      </div>
 
-      <!-- 3. AI -->
-      <a href="ai/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/60 flex items-center justify-center text-2xl">🤖</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Starter</span>
-          </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Học AI</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Prompt Engineering, AI Agents, n8n, MCP, Python & Data Analytics — tự thêm tài liệu & playbook dần.</p>
-          </div>
-        </div>
-        <div class="flex items-center justify-between text-xs font-bold text-violet-600 dark:text-violet-400">
-          <span>Mở mục AI</span>
-          <span class="group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </a>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-      <!-- 4. Finance -->
-      <a href="finance/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-2xl">💰</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Starter</span>
+        <!-- 1. english/ -->
+        <a href="english/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="planet-orb bg-indigo-500/20 border border-indigo-400/40">🇬🇧</span>
+              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">📁 english/</code>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh Tiếng Anh</h3>
+              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Shadowing YouTube song ngữ, Dịch & Phản biện, 37 từ Macro + Sổ từ vựng và Chấm Speaking / Body Language bằng Gemini.</p>
+            </div>
           </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Học Finance</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Macro Economics, tư duy đầu tư dài hạn, FIRE framework, phân bổ tài sản & từ vựng tài chính.</p>
+          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
+            <span>Ghé thăm hành tinh</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
-        </div>
-        <div class="flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
-          <span>Mở mục Finance</span>
-          <span class="group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </a>
+        </a>
 
-    </div>
+        <!-- 2. chinese/ -->
+        <a href="chinese/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="planet-orb bg-rose-500/20 border border-rose-400/40">🇨🇳</span>
+              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300">📁 chinese/</code>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh Tiếng Trung</h3>
+              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Kho lưu trữ HSK, Pinyin, 4 thanh điệu, chữ Hán, video luyện nghe và sổ tay ghi chú hàng ngày.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
+            <span>Ghé thăm hành tinh</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </a>
+
+        <!-- 3. ai/ -->
+        <a href="ai/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="planet-orb bg-violet-500/20 border border-violet-400/40">🤖</span>
+              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300">📁 ai/</code>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh AI & Automation</h3>
+              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Prompt Engineering, AI Agents, n8n, MCP, Python & Data Analytics — tự thêm tài liệu & ý tưởng dần.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
+            <span>Ghé thăm hành tinh</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </a>
+
+        <!-- 4. finance/ -->
+        <a href="finance/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
+          <div class="space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="planet-orb bg-emerald-500/20 border border-emerald-400/40">💰</span>
+              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">📁 finance/</code>
+            </div>
+            <div>
+              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh Finance & FIRE</h3>
+              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Macro Economics, tư duy đầu tư dài hạn, FIRE framework & sách tài chính (không lưu số dư cá nhân).</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
+            <span>Ghé thăm hành tinh</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
   </main>
 
-  <footer class="max-w-5xl w-full mx-auto px-5 py-6 text-center text-[11px] text-slate-400">
-    Private Learning Hub • Không lưu API key hay thông tin tài khoản tài chính nhạy cảm trong repo này.
+  <footer class="relative z-10 max-w-5xl w-full mx-auto px-5 py-6 text-center text-[11px] muted-text">
+    ✨ Asteroid B-612 • Private Learning Hub (Chibi Hermit × The Little Prince) — Không lưu API key hay số dư cá nhân.
   </footer>
 
-  <script>
-    const isDark = localStorage.getItem('lh_theme') === 'dark' || (!localStorage.getItem('lh_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', isDark);
-    document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
-    function toggleTheme() {
-      const next = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('lh_theme', next ? 'dark' : 'light');
-      document.getElementById('theme-btn').textContent = next ? '☀️' : '🌙';
-    }
-  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
