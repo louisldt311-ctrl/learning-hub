@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Hub — English · Chinese · AI · Finance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-lg shadow-sm">🧭</div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white leading-none">Learning Hub</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Kho học tập cá nhân (Private) — 4 trụ cột</p>
+        </div>
+      </div>
+      <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main Portal Grid -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-10 space-y-8">
+    <div class="space-y-2">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Chọn mảng muốn học hôm nay</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Gom gọn 4 chủ đề chính vào 1 nơi — tự thêm link, bài học và ghi chú dần theo từng mục.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+      <!-- 1. English -->
+      <a href="english/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-2xl">🇬🇧</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">Active</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Học Tiếng Anh</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Shadowing Hub v3.4 AI (YouTube song ngữ, Dịch & Phản biện, Sổ từ vựng, Chấm Speaking & Body Language).</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+          <span>Mở mục Tiếng Anh</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <!-- 2. Chinese -->
+      <a href="chinese/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center text-2xl">🇨🇳</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Starter</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">Học Tiếng Trung</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Khung lưu trữ HSK, Pinyin, 4 thanh điệu, từ vựng chữ Hán, video luyện nghe & ghi chú hàng ngày.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400">
+          <span>Mở mục Tiếng Trung</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <!-- 3. AI -->
+      <a href="ai/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-violet-50 dark:bg-violet-950/60 flex items-center justify-center text-2xl">🤖</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Starter</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Học AI</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Prompt Engineering, AI Agents, n8n, MCP, Python & Data Analytics — tự thêm tài liệu & playbook dần.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-bold text-violet-600 dark:text-violet-400">
+          <span>Mở mục AI</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+      <!-- 4. Finance -->
+      <a href="finance/index.html" class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-2xl">💰</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Starter</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Học Finance</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Macro Economics, tư duy đầu tư dài hạn, FIRE framework, phân bổ tài sản & từ vựng tài chính.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+          <span>Mở mục Finance</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto px-5 py-6 text-center text-[11px] text-slate-400">
+    Private Learning Hub • Không lưu API key hay thông tin tài khoản tài chính nhạy cảm trong repo này.
+  </footer>
+
+  <script>
+    const isDark = localStorage.getItem('lh_theme') === 'dark' || (!localStorage.getItem('lh_theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', isDark);
+    document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+    function toggleTheme() {
+      const next = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('lh_theme', next ? 'dark' : 'light');
+      document.getElementById('theme-btn').textContent = next ? '☀️' : '🌙';
+    }
+  </script>
+</body>
+</html>
