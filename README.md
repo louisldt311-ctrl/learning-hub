@@ -1,6 +1,8 @@
-# 🧭 Learning Hub (Private)
+# 🧭 Asteroid B-612 — Learning Hub (Chibi Hermit × The Little Prince)
 
-Kho học tập cá nhân gom 4 trụ cột vào 1 repo duy nhất:
+- **Web App (GitHub Pages):** https://louisldt311-ctrl.github.io/learning-hub/
+
+Kho học tập cá nhân gom 4 trụ cột vào 1 giao diện duy nhất:
 
 | Mảng | Thư mục | Mô tả |
 | :--- | :--- | :--- |
