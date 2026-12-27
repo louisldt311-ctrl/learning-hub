@@ -3,152 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asteroid B-612 — The Little Hermit's Learning Hub</title>
+  <title>Asteroid B-612 — The Little Prince's Learning Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body class="theme-night min-h-screen flex flex-col relative">
 
-  <!-- Sticky Topbar -->
-  <header class="topbar sticky top-0 z-20 backdrop-blur-md">
-    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2.5 group">
-        <img src="assets/hermit-prince.jpg" alt="Little Hermit" class="w-9 h-9 rounded-full object-cover ring-2 ring-amber-300/60 shadow-sm">
-        <div>
-          <span class="font-display font-bold text-base tracking-tight text-amber-200 dark:text-amber-200 leading-none block">B-612 Learning Hub</span>
-          <span class="text-[11px] muted-text block mt-0.5">The Little Hermit • 4 Planets</span>
-        </div>
+  <!-- Minimal Storybook Topbar -->
+  <header class="topbar sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="text-lg">🌹</span>
+        <span class="font-display italic font-semibold text-base sm:text-lg tracking-wide text-amber-200">Asteroid B-612</span>
       </a>
-      <button onclick="toggleTheme()" id="theme-btn" title="Đổi bầu trời Đêm / Ngày" class="px-3 py-1.5 rounded-full text-xs font-bold border border-amber-300/30 bg-amber-300/10 hover:bg-amber-300/20 transition-colors">✨</button>
+      <button onclick="toggleTheme()" id="theme-btn" class="px-3 py-1 rounded-full text-xs font-bold border border-amber-300/35 bg-amber-300/10 hover:bg-amber-300/20 transition-colors">📖</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-5 py-8 sm:py-12 space-y-10">
+  <!-- Full-bleed Watercolor Little Prince Hero -->
+  <section class="relative z-10 w-full">
+    <div class="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] overflow-hidden">
+      <img src="assets/little-prince-hero.jpg" alt="The Little Prince and the Fox on Asteroid B-612"
+        class="w-full h-full object-cover object-[72%_42%] sm:object-[64%_42%]">
+      <!-- Subtle soft watercolor vignette fading into sky below & left for text legibility -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#080d24]/88 via-[#0d1536]/45 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#080d24] via-transparent to-[#080d24]/30"></div>
 
-    <!-- Hero Section with Floating Chibi Mascot -->
-    <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-7 space-y-4 text-center md:text-left order-2 md:order-1">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400/15 border border-amber-300/30 text-amber-300">
-          <span>🌹</span> Personal Sanctuary • 4 Folders
-        </span>
-        <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight tracking-tight">
-          Hành tinh học tập của <span class="text-amber-400">Hoàng tử Ẩn sĩ</span>
-        </h1>
-        <p class="sub-text text-sm sm:text-base leading-relaxed max-w-xl mx-auto md:mx-0">
-          “Chỉ có trái tim mới nhìn thấy rõ; những điều cốt lõi vốn ẩn mình giữa các vì sao.” — Ghé thăm 4 hành tinh kiến thức nhỏ của riêng bạn hôm nay.
-        </p>
-        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
-          <a href="https://louisldt311-ctrl.github.io/english-shadowing-hub/" target="_blank" rel="noopener" class="btn-gold px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
-            <span>🎧</span> Mở Shadowing Hub v3.4 AI
-          </a>
-          <a href="#planets" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-amber-300/30 hover:bg-amber-300/10 transition-colors">
-            Khám phá 4 thư mục ↓
-          </a>
+      <!-- Storybook Title overlaid softly in open left sky under the moon -->
+      <div class="absolute inset-0 flex items-center">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 w-full">
+          <div class="max-w-lg space-y-3 sm:space-y-4">
+            <p class="font-script text-xl sm:text-2xl text-amber-200/95 tracking-wide drop-shadow">
+              “It is only with the heart that one can see rightly.”
+            </p>
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] text-[#fff8e7] drop-shadow-lg">
+              The Little Prince’s<br>
+              <span class="italic text-amber-300">Learning Hub</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-amber-50/85 leading-relaxed max-w-sm">
+              Hành trình du hành qua 4 tiểu hành tinh tri thức — giữ ngọn đèn vàng sáng giữa bầu trời đêm yên tĩnh.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="https://louisldt311-ctrl.github.io/english-shadowing-hub/" class="btn-scarf px-5 py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
+                <span>🎧</span> Bay tới Shadowing Hub
+              </a>
+              <a href="#constellation" class="text-xs sm:text-sm font-semibold text-amber-200/90 hover:text-amber-200 underline decoration-amber-300/50 underline-offset-4">
+                Xem 4 hành tinh ↓
+              </a>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="md:col-span-5 flex justify-center order-1 md:order-2">
-        <div class="lantern-halo float-mascot w-60 sm:w-72 aspect-square rounded-full overflow-hidden ring-2 ring-amber-300/35 shadow-2xl">
-          <img src="assets/hermit-prince.jpg" alt="Chibi Hermit Little Prince Mascot" class="w-full h-full object-cover">
-        </div>
-      </div>
-    </section>
+  <!-- Floating 4-Planet Constellation Map -->
+  <main id="constellation" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 py-12 sm:py-16">
+    <div class="text-center space-y-2 mb-10 sm:mb-14">
+      <p class="font-script text-2xl sm:text-3xl text-amber-300">Choose your little planet tonight</p>
+      <h2 class="font-display text-xl sm:text-2xl font-bold">4 Tiểu hành tinh kiến thức</h2>
+    </div>
 
-    <!-- 4 Folder Planets Grid -->
-    <section id="planets" class="space-y-4">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">
-          <span>🪐</span> 4 Thư mục Hành tinh
-        </h2>
-        <span class="text-xs muted-text font-semibold">Bấm vào từng hành tinh để mở</span>
-      </div>
+    <!-- Constellation wrapper with delicate dashed golden SVG route -->
+    <div class="relative">
+      <svg class="hidden md:block absolute inset-x-0 top-12 w-full h-36 pointer-events-none opacity-60" viewBox="0 0 1000 140" fill="none" preserveAspectRatio="none">
+        <path d="M 125 62 Q 260 12, 375 88 T 625 56 T 875 84" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="6 9" stroke-linecap="round"/>
+      </svg>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-10 items-start">
 
-        <!-- 1. english/ -> direct link to Shadowing Hub -->
-        <a href="https://louisldt311-ctrl.github.io/english-shadowing-hub/" class="planet-card p-6 flex flex-col justify-between gap-5 group">
-          <div class="space-y-3.5">
-            <div class="flex items-start justify-between gap-2">
-              <span class="planet-orb bg-indigo-500/20 border border-indigo-400/40">🇬🇧</span>
-              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300">📁 english/</code>
-            </div>
-            <div>
-              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh Tiếng Anh</h3>
-              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Shadowing YouTube song ngữ, Dịch & Phản biện, 37 từ Macro + Sổ từ vựng và Chấm Speaking / Body Language bằng Gemini.</p>
+        <!-- Planet 1: english/ -> DIRECT LINK -->
+        <a href="https://louisldt311-ctrl.github.io/english-shadowing-hub/" class="world-node orbit-1 lg:mt-0">
+          <div class="relative flex items-center justify-center mb-5">
+            <div class="world-ring"></div>
+            <div class="world-sphere planet-english">
+              <span class="text-5xl drop-shadow-md">🇬🇧</span>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
-            <span>Ghé thăm hành tinh</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
+          <span class="ribbon-path mb-2">📁 english/</span>
+          <h3 class="font-display text-lg font-bold">Tiếng Anh</h3>
+          <p class="muted-text text-xs mt-1 max-w-[200px] leading-relaxed">Shadowing YouTube v3.4, Phản biện, Từ vựng & Speaking Coach.</p>
         </a>
 
-        <!-- 2. chinese/ -->
-        <a href="chinese/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
-          <div class="space-y-3.5">
-            <div class="flex items-start justify-between gap-2">
-              <span class="planet-orb bg-rose-500/20 border border-rose-400/40">🇨🇳</span>
-              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300">📁 chinese/</code>
-            </div>
-            <div>
-              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh Tiếng Trung</h3>
-              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Kho lưu trữ HSK, Pinyin, 4 thanh điệu, chữ Hán, video luyện nghe và sổ tay ghi chú hàng ngày.</p>
+        <!-- Planet 2: chinese/ -->
+        <a href="chinese/index.html" class="world-node orbit-2 lg:mt-10">
+          <div class="relative flex items-center justify-center mb-5">
+            <div class="world-ring"></div>
+            <div class="world-sphere planet-chinese">
+              <span class="text-5xl drop-shadow-md">🇨🇳</span>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
-            <span>Ghé thăm hành tinh</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
+          <span class="ribbon-path mb-2">📁 chinese/</span>
+          <h3 class="font-display text-lg font-bold">Tiếng Trung</h3>
+          <p class="muted-text text-xs mt-1 max-w-[200px] leading-relaxed">HSK, Pinyin, thanh điệu, chữ Hán & sổ tay ghi chú.</p>
         </a>
 
-        <!-- 3. ai/ -->
-        <a href="ai/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
-          <div class="space-y-3.5">
-            <div class="flex items-start justify-between gap-2">
-              <span class="planet-orb bg-violet-500/20 border border-violet-400/40">🤖</span>
-              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300">📁 ai/</code>
-            </div>
-            <div>
-              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh AI & Automation</h3>
-              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Prompt Engineering, AI Agents, n8n, MCP, Python & Data Analytics — tự thêm tài liệu & ý tưởng dần.</p>
+        <!-- Planet 3: ai/ -->
+        <a href="ai/index.html" class="world-node orbit-3 lg:mt-2">
+          <div class="relative flex items-center justify-center mb-5">
+            <div class="world-ring"></div>
+            <div class="world-sphere planet-ai">
+              <span class="text-5xl drop-shadow-md">🤖</span>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
-            <span>Ghé thăm hành tinh</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
+          <span class="ribbon-path mb-2">📁 ai/</span>
+          <h3 class="font-display text-lg font-bold">AI & Automation</h3>
+          <p class="muted-text text-xs mt-1 max-w-[200px] leading-relaxed">Prompts, AI Agents, n8n, MCP & Data Analytics.</p>
         </a>
 
-        <!-- 4. finance/ -->
-        <a href="finance/index.html" class="planet-card p-6 flex flex-col justify-between gap-5 group">
-          <div class="space-y-3.5">
-            <div class="flex items-start justify-between gap-2">
-              <span class="planet-orb bg-emerald-500/20 border border-emerald-400/40">💰</span>
-              <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">📁 finance/</code>
-            </div>
-            <div>
-              <h3 class="font-display text-xl font-bold group-hover:text-amber-300 transition-colors">Hành tinh Finance & FIRE</h3>
-              <p class="sub-text text-xs sm:text-sm mt-1.5 leading-relaxed">Macro Economics, tư duy đầu tư dài hạn, FIRE framework & sách tài chính (không lưu số dư cá nhân).</p>
+        <!-- Planet 4: finance/ -->
+        <a href="finance/index.html" class="world-node orbit-4 lg:mt-12">
+          <div class="relative flex items-center justify-center mb-5">
+            <div class="world-ring"></div>
+            <div class="world-sphere planet-finance">
+              <span class="text-5xl drop-shadow-md">💰</span>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-amber-300/15">
-            <span>Ghé thăm hành tinh</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
-          </div>
+          <span class="ribbon-path mb-2">📁 finance/</span>
+          <h3 class="font-display text-lg font-bold">Finance & FIRE</h3>
+          <p class="muted-text text-xs mt-1 max-w-[200px] leading-relaxed">Vĩ mô, đầu tư dài hạn, FIRE & sách tài chính.</p>
         </a>
 
       </div>
-    </section>
+    </div>
+
+    <!-- Poetic Little Prince Storybook Quote Divider -->
+    <div class="mt-16 sm:mt-20 text-center space-y-2 max-w-lg mx-auto">
+      <div class="text-amber-300/70 text-sm tracking-[0.5em]">✦ ✦ ✦</div>
+      <p class="font-script text-2xl sm:text-[1.7rem] text-amber-200/90 leading-snug">
+        “All grown-ups were once children… but only few of them remember it.”
+      </p>
+      <p class="text-[11px] muted-text">— Antoine de Saint-Exupéry, Le Petit Prince</p>
+    </div>
   </main>
 
-  <footer class="relative z-10 max-w-5xl w-full mx-auto px-5 py-6 text-center text-[11px] muted-text">
-    ✨ Asteroid B-612 • Learning Hub (Chibi Hermit × The Little Prince) — Ghi chú cá nhân lưu riêng trên trình duyệt, không lưu API key hay số dư tài chính.
+  <footer class="relative z-10 max-w-6xl w-full mx-auto px-5 py-6 text-center text-[11px] muted-text">
+    🌹 Asteroid B-612 • Little Prince × Chibi Hermit Learning Hub
   </footer>
 
-  <script src="theme.js"></script>
+  <script src="theme.js?v=3"></script>
 </body>
 </html>
