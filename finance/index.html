@@ -3,71 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>finance/ — B-612 Learning Hub</title>
+  <title>finance/ — B-612 Finance Video Analyst & Critic</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css?v=4">
+  <style>
+    .spinner {
+      width: 14px; height: 14px;
+      border: 2px solid rgba(30, 27, 75, 0.25);
+      border-top-color: #1e1b4b;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .fmt-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(253, 230, 138, 0.16));
+      border-color: rgba(251, 191, 36, 0.85) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+    .video-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 1rem; overflow: hidden; background: #080d24;
+    }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  </style>
 </head>
 <body class="theme-night min-h-screen relative flex flex-col">
-  <header class="topbar sticky top-0 z-20 backdrop-blur-md">
-    <div class="max-w-4xl mx-auto px-5 py-3.5 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2 text-xs font-bold text-amber-300 hover:underline">
-        <img src="../assets/hermit-prince.jpg" alt="Mascot" class="w-7 h-7 rounded-full object-cover ring-1 ring-amber-300/60">
-        ← Về B-612 Hub
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-amber-300 text-indigo-950 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all translate-y-2"></div>
+
+  <!-- Topbar -->
+  <header class="topbar sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <a href="../index.html" class="flex items-center gap-2 text-xs font-bold text-amber-300 hover:underline flex-none">
+        <img src="../assets/hermit-prince.jpg" alt="Mascot" class="w-8 h-8 rounded-full object-cover ring-1 ring-amber-300/60">
+        <span>← B-612 Hub</span>
       </a>
       <div class="flex items-center gap-2">
-        <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">📁 finance/</code>
-        <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1 rounded-full text-xs border border-amber-300/30 bg-amber-300/10">✨</button>
+        <span id="tok-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border border-amber-300/25 bg-amber-300/10 text-amber-200">🪙 0</span>
+        <button onclick="openKeyModal()" id="key-btn" class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-amber-300/30 bg-amber-300/10 hover:bg-amber-300/20 transition-colors">⚙️ Key</button>
+        <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 hidden sm:inline">📁 finance/</code>
+        <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1 rounded-full text-xs border border-amber-300/30 bg-amber-300/10">📖</button>
       </div>
     </div>
   </header>
 
-  <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-5 py-8 space-y-6">
-    <div class="space-y-1.5">
-      <h1 class="font-display text-2xl sm:text-3xl font-bold">💰 Hành tinh Finance & FIRE</h1>
-      <p class="sub-text text-sm">Khung lưu trữ kiến thức Vĩ mô, Investing, FIRE & sách tài chính (không lưu số dư / tài khoản cá nhân tại đây).</p>
-    </div>
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-    <section class="glass-panel rounded-2xl p-5 space-y-4">
-      <h2 class="font-display font-bold text-base">📌 Thêm sách / podcast / link Finance</h2>
-      <form id="add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-        <input id="item-title" required placeholder="VD: The Psychology of Money — Ghi chú *" class="field-input sm:col-span-5 px-3 py-2 text-xs rounded-xl outline-none">
-        <input id="item-url" placeholder="Link (tùy chọn)" class="field-input sm:col-span-5 px-3 py-2 text-xs rounded-xl outline-none">
-        <button class="btn-gold sm:col-span-2 py-2 px-3 rounded-xl text-xs">+ Thêm</button>
+    <!-- Header Intro -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="space-y-1.5">
+        <p class="font-script text-xl sm:text-2xl text-amber-300">“Don’t believe the storyteller—question the assumptions.”</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight">
+          💰 Finance Video <span class="italic text-amber-300">Analyst & Critic</span>
+        </h1>
+        <p class="sub-text text-xs sm:text-sm max-w-2xl">
+          Dán <strong>bất kỳ video YouTube tài chính / vĩ mô / kinh doanh</strong> nào → chọn format → nhận ngay <strong>bản tóm ý chính sắc bén + phân tích & phản biện đa chiều</strong> bằng tiếng Việt!
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-none">
+        <button onclick="exportReports()" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-amber-300/30 hover:bg-amber-300/10">⬇️ Export</button>
+        <label class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-amber-300/30 hover:bg-amber-300/10 cursor-pointer">
+          ⬆️ Import <input type="file" accept=".json" class="hidden" onchange="importReports(event)">
+        </label>
+      </div>
+    </section>
+
+    <!-- Analyzer Composer -->
+    <section class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5 shadow-xl">
+      <form id="analyze-form" onsubmit="analyzeFinanceVideo(event)" class="space-y-4">
+        <!-- URL + Clip time -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-8">
+            <label class="block text-xs font-bold mb-1 text-amber-200">Link YouTube công khai *</label>
+            <input id="f-url" required oninput="previewVideo(this.value)" placeholder="https://youtu.be/... hoặc https://www.youtube.com/watch?v=..."
+              class="field-input w-full px-4 py-2.5 text-sm rounded-xl outline-none">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold mb-1 muted-text">Từ phút (tùy chọn)</label>
+            <input id="f-start" placeholder="0:00" class="field-input w-full px-3 py-2.5 text-sm font-mono rounded-xl outline-none">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold mb-1 muted-text">Đến phút (tùy chọn)</label>
+            <input id="f-end" placeholder="10:00" class="field-input w-full px-3 py-2.5 text-sm font-mono rounded-xl outline-none">
+          </div>
+        </div>
+
+        <!-- Thumbnail Preview -->
+        <div id="f-preview" class="hidden flex items-center gap-3 p-2.5 rounded-2xl bg-black/20 border border-amber-300/20">
+          <img id="f-thumb" src="" alt="Thumbnail" class="w-24 h-14 object-cover rounded-xl flex-none">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-amber-300">✓ Đã nhận diện Video ID: <span id="f-vid-id" class="font-mono"></span></p>
+            <p class="text-[11px] muted-text">Mẹo: Podcast dài > 20 phút nên cắt đoạn (VD: 0:00 → 10:00) để phân tích siêu nhanh & tiết kiệm token.</p>
+          </div>
+        </div>
+
+        <!-- 4 Analysis Format Picker -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-amber-200">Chọn Format phân tích:</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button type="button" onclick="selectFormat('mba')" id="fmt-mba" class="fmt-btn active text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
+              <p class="text-xs font-bold">🏛️ Harvard MBA Deep Dive</p>
+              <p class="text-[11px] muted-text mt-0.5">BLUF, cơ chế nhân quả, giả định ngầm, áp dụng VN & FIRE</p>
+            </button>
+            <button type="button" onclick="selectFormat('quick')" id="fmt-quick" class="fmt-btn text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
+              <p class="text-xs font-bold">⚡ Tóm tắt 60 giây</p>
+              <p class="text-[11px] muted-text mt-0.5">5 ý đắt giá nhất, số liệu nổi bật & 1 hành động ngay</p>
+            </button>
+            <button type="button" onclick="selectFormat('finfluencer')" id="fmt-finfluencer" class="fmt-btn text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
+              <p class="text-xs font-bold">🥊 Phản biện Finfluencer</p>
+              <p class="text-[11px] muted-text mt-0.5">Bóc claim vs rủi ro, red flags, Bull vs Bear case</p>
+            </button>
+            <button type="button" onclick="selectFormat('framework')" id="fmt-framework" class="fmt-btn text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
+              <p class="text-xs font-bold">📚 Framework & Từ khóa</p>
+              <p class="text-[11px] muted-text mt-0.5">Công thức, Adopt/Modify/Reject & thuật ngữ tài chính</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional extra question -->
+        <div>
+          <input id="f-focus" placeholder="Câu hỏi muốn xoáy sâu thêm (tùy chọn, VD: 'Nhận định này có đúng với thị trường VN không?')"
+            class="field-input w-full px-4 py-2 text-xs rounded-xl outline-none">
+        </div>
+
+        <!-- Submit Row -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="submit" id="f-submit-btn" class="btn-scarf px-6 py-3 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
+            <span>✨ Phân tích & Phản biện ngay</span>
+          </button>
+          <button type="button" id="f-cancel-btn" onclick="cancelAnalysis()" class="hidden px-4 py-3 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold">⏹ Hủy</button>
+          <span id="f-status" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl"></span>
+        </div>
       </form>
-      <div id="list" class="space-y-2"></div>
     </section>
 
-    <section class="glass-panel rounded-2xl p-5 space-y-2">
-      <h2 class="font-display font-bold text-base">📝 Ghi chú Macro / Framework / Checklist</h2>
-      <textarea id="notes" rows="9" placeholder="Ghi nhanh khái niệm tài chính, khung phân tích, sách đang đọc..." class="field-input w-full p-3.5 text-sm rounded-xl outline-none"></textarea>
+    <!-- Active Report Viewer + Saved Library -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Saved Reports List -->
+      <aside class="lg:col-span-4 glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-bold text-base">🗂️ Báo cáo đã lưu <span id="lib-count" class="text-xs font-mono text-amber-300">(0)</span></h2>
+        </div>
+        <input id="lib-search" oninput="renderLibrary()" placeholder="Tìm tiêu đề / format..." class="field-input w-full px-3 py-1.5 text-xs rounded-xl outline-none">
+        <div id="lib-list" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+      </aside>
+
+      <!-- Right: Full Analysis Report -->
+      <article id="report-view" class="lg:col-span-8 glass-panel rounded-2xl p-6 text-center space-y-2">
+        <p class="text-4xl">🪐</p>
+        <p class="font-display font-bold text-lg">Chưa chọn báo cáo nào</p>
+        <p class="sub-text text-xs max-w-md mx-auto">Dán 1 link YouTube tài chính phía trên để Gemini bóc ý chính theo format bạn chọn và phản biện đa chiều!</p>
+      </article>
     </section>
+
+    <p class="text-center text-[11px] muted-text pt-2">
+      Lưu ý miễn trừ trách nhiệm: Toàn bộ nội dung phân tích chỉ mang tính chất tham khảo và học tập cá nhân, không phải lời khuyên đầu tư hay khuyến nghị mua/bán bất kỳ sản phẩm tài chính nào.
+    </p>
   </main>
 
-  <script src="../theme.js"></script>
-  <script>
-    const KEY = 'lh_pillar_finance', NKEY = 'lh_notes_finance';
-    let items = JSON.parse(localStorage.getItem(KEY) || '[]');
-    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    function render() {
-      const box = document.getElementById('list');
-      box.innerHTML = items.length ? items.map((it, i) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/15 border border-amber-200/15 text-xs">
-          ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="font-bold text-amber-300 hover:underline truncate">${esc(it.title)} ↗</a>` : `<span class="font-semibold truncate">${esc(it.title)}</span>`}
-          <button onclick="del(${i})" class="muted-text hover:text-rose-400">✕</button>
-        </div>`).join('') : `<p class="text-xs muted-text italic">Chưa có bài học nào — thêm dần ở phía trên nhé.</p>`;
-    }
-    window.del = i => { items.splice(i,1); localStorage.setItem(KEY, JSON.stringify(items)); render(); };
-    const t = document.getElementById('item-title'), u = document.getElementById('item-url');
-    document.getElementById('add-form').onsubmit = e => {
-      e.preventDefault();
-      items.unshift({ title: t.value.trim(), url: u.value.trim() });
-      localStorage.setItem(KEY, JSON.stringify(items)); e.target.reset(); render();
-    };
-    const notes = document.getElementById('notes');
-    notes.value = localStorage.getItem(NKEY) || '';
-    notes.addEventListener('input', () => localStorage.setItem(NKEY, notes.value));
-    render();
-  </script>
+  <!-- Gemini Key Settings Modal -->
+  <div id="key-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeKeyModal()">
+    <div class="glass-panel rounded-2xl p-5 w-full max-w-md space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base">⚙️ Gemini API Key</h3>
+        <button onclick="closeKeyModal()" class="muted-text hover:text-amber-300">✕</button>
+      </div>
+      <p class="text-[11px] sub-text leading-relaxed">
+        Tự động <strong>dùng chung key</strong> với <code class="font-mono">english-shadowing-hub</code> (lưu riêng trong <code class="font-mono">localStorage</code> trên trình duyệt này — không bao giờ đẩy lên GitHub!).
+      </p>
+      <input id="k-input" type="password" placeholder="AIzaSy..." class="field-input w-full px-3 py-2 text-xs font-mono rounded-xl outline-none">
+      <div>
+        <label class="block text-[11px] muted-text mb-1">Model ưu tiên</label>
+        <select id="k-model" class="field-input w-full px-3 py-2 text-xs font-mono rounded-xl outline-none">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Nhanh & nhẹ)</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash (Cân bằng)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (Sâu hơn)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeKeyModal()" class="px-3.5 py-2 text-xs rounded-xl border border-amber-300/25">Hủy</button>
+        <button onclick="saveKey()" class="btn-scarf px-4 py-2 text-xs rounded-xl">Lưu Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../theme.js?v=4"></script>
+  <script src="finance.js?v=4"></script>
 </body>
 </html>
