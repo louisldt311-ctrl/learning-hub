@@ -3,199 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>finance/ — B-612 Finance Video Analyst & Critic</title>
+  <title>finance/ — McKinsey & Harvard Debate Coach | B-612</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../theme.css?v=4">
-  <style>
-    .spinner {
-      width: 14px; height: 14px;
-      border: 2px solid rgba(30, 27, 75, 0.25);
-      border-top-color: #1e1b4b;
-      border-radius: 50%;
-      display: inline-block;
-      animation: spin 0.75s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .fmt-btn.active {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(253, 230, 138, 0.16));
-      border-color: rgba(251, 191, 36, 0.85) !important;
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
-    }
-    .video-wrap {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      border-radius: 1rem; overflow: hidden; background: #080d24;
-    }
-    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  </style>
+  <link rel="stylesheet" href="../theme.css?v=5">
 </head>
 <body class="theme-night min-h-screen relative flex flex-col">
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-amber-300 text-indigo-950 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all translate-y-2"></div>
-
-  <!-- Topbar -->
-  <header class="topbar sticky top-0 z-30 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
-      <a href="../index.html" class="flex items-center gap-2 text-xs font-bold text-amber-300 hover:underline flex-none">
-        <img src="../assets/hermit-prince.jpg" alt="Mascot" class="w-8 h-8 rounded-full object-cover ring-1 ring-amber-300/60">
-        <span>← B-612 Hub</span>
-      </a>
-      <div class="flex items-center gap-2">
-        <span id="tok-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border border-amber-300/25 bg-amber-300/10 text-amber-200">🪙 0</span>
-        <button onclick="openKeyModal()" id="key-btn" class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-amber-300/30 bg-amber-300/10 hover:bg-amber-300/20 transition-colors">⚙️ Key</button>
-        <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 hidden sm:inline">📁 finance/</code>
-        <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1 rounded-full text-xs border border-amber-300/30 bg-amber-300/10">📖</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-
-    <!-- Header Intro -->
-    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-      <div class="space-y-1.5">
-        <p class="font-script text-xl sm:text-2xl text-amber-300">“Don’t believe the storyteller—question the assumptions.”</p>
-        <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight">
-          💰 Finance Video <span class="italic text-amber-300">Analyst & Critic</span>
-        </h1>
-        <p class="sub-text text-xs sm:text-sm max-w-2xl">
-          Dán <strong>bất kỳ video YouTube tài chính / vĩ mô / kinh doanh</strong> nào → chọn format → nhận ngay <strong>bản tóm ý chính sắc bén + phân tích & phản biện đa chiều</strong> bằng tiếng Việt!
-        </p>
-      </div>
-      <div class="flex items-center gap-2 flex-none">
-        <button onclick="exportReports()" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-amber-300/30 hover:bg-amber-300/10">⬇️ Export</button>
-        <label class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-amber-300/30 hover:bg-amber-300/10 cursor-pointer">
-          ⬆️ Import <input type="file" accept=".json" class="hidden" onchange="importReports(event)">
-        </label>
-      </div>
-    </section>
-
-    <!-- Analyzer Composer -->
-    <section class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5 shadow-xl">
-      <form id="analyze-form" onsubmit="analyzeFinanceVideo(event)" class="space-y-4">
-        <!-- URL + Clip time -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-8">
-            <label class="block text-xs font-bold mb-1 text-amber-200">Link YouTube công khai *</label>
-            <input id="f-url" required oninput="previewVideo(this.value)" placeholder="https://youtu.be/... hoặc https://www.youtube.com/watch?v=..."
-              class="field-input w-full px-4 py-2.5 text-sm rounded-xl outline-none">
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-bold mb-1 muted-text">Từ phút (tùy chọn)</label>
-            <input id="f-start" placeholder="0:00" class="field-input w-full px-3 py-2.5 text-sm font-mono rounded-xl outline-none">
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-bold mb-1 muted-text">Đến phút (tùy chọn)</label>
-            <input id="f-end" placeholder="10:00" class="field-input w-full px-3 py-2.5 text-sm font-mono rounded-xl outline-none">
-          </div>
-        </div>
-
-        <!-- Thumbnail Preview -->
-        <div id="f-preview" class="hidden flex items-center gap-3 p-2.5 rounded-2xl bg-black/20 border border-amber-300/20">
-          <img id="f-thumb" src="" alt="Thumbnail" class="w-24 h-14 object-cover rounded-xl flex-none">
-          <div class="min-w-0">
-            <p class="text-xs font-bold text-amber-300">✓ Đã nhận diện Video ID: <span id="f-vid-id" class="font-mono"></span></p>
-            <p class="text-[11px] muted-text">Mẹo: Podcast dài > 20 phút nên cắt đoạn (VD: 0:00 → 10:00) để phân tích siêu nhanh & tiết kiệm token.</p>
-          </div>
-        </div>
-
-        <!-- 4 Analysis Format Picker -->
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-amber-200">Chọn Format phân tích:</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <button type="button" onclick="selectFormat('mba')" id="fmt-mba" class="fmt-btn active text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
-              <p class="text-xs font-bold">🏛️ Harvard MBA Deep Dive</p>
-              <p class="text-[11px] muted-text mt-0.5">BLUF, cơ chế nhân quả, giả định ngầm, áp dụng VN & FIRE</p>
-            </button>
-            <button type="button" onclick="selectFormat('quick')" id="fmt-quick" class="fmt-btn text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
-              <p class="text-xs font-bold">⚡ Tóm tắt 60 giây</p>
-              <p class="text-[11px] muted-text mt-0.5">5 ý đắt giá nhất, số liệu nổi bật & 1 hành động ngay</p>
-            </button>
-            <button type="button" onclick="selectFormat('finfluencer')" id="fmt-finfluencer" class="fmt-btn text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
-              <p class="text-xs font-bold">🥊 Phản biện Finfluencer</p>
-              <p class="text-[11px] muted-text mt-0.5">Bóc claim vs rủi ro, red flags, Bull vs Bear case</p>
-            </button>
-            <button type="button" onclick="selectFormat('framework')" id="fmt-framework" class="fmt-btn text-left p-3 rounded-2xl border border-amber-300/25 bg-black/15 transition-all">
-              <p class="text-xs font-bold">📚 Framework & Từ khóa</p>
-              <p class="text-[11px] muted-text mt-0.5">Công thức, Adopt/Modify/Reject & thuật ngữ tài chính</p>
-            </button>
-          </div>
-        </div>
-
-        <!-- Optional extra question -->
-        <div>
-          <input id="f-focus" placeholder="Câu hỏi muốn xoáy sâu thêm (tùy chọn, VD: 'Nhận định này có đúng với thị trường VN không?')"
-            class="field-input w-full px-4 py-2 text-xs rounded-xl outline-none">
-        </div>
-
-        <!-- Submit Row -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="submit" id="f-submit-btn" class="btn-scarf px-6 py-3 rounded-full text-xs sm:text-sm inline-flex items-center gap-2">
-            <span>✨ Phân tích & Phản biện ngay</span>
-          </button>
-          <button type="button" id="f-cancel-btn" onclick="cancelAnalysis()" class="hidden px-4 py-3 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-xs font-bold">⏹ Hủy</button>
-          <span id="f-status" class="hidden text-xs font-medium px-3 py-1.5 rounded-xl"></span>
-        </div>
-      </form>
-    </section>
-
-    <!-- Active Report Viewer + Saved Library -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left: Saved Reports List -->
-      <aside class="lg:col-span-4 glass-panel rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="font-display font-bold text-base">🗂️ Báo cáo đã lưu <span id="lib-count" class="text-xs font-mono text-amber-300">(0)</span></h2>
-        </div>
-        <input id="lib-search" oninput="renderLibrary()" placeholder="Tìm tiêu đề / format..." class="field-input w-full px-3 py-1.5 text-xs rounded-xl outline-none">
-        <div id="lib-list" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
-      </aside>
-
-      <!-- Right: Full Analysis Report -->
-      <article id="report-view" class="lg:col-span-8 glass-panel rounded-2xl p-6 text-center space-y-2">
-        <p class="text-4xl">🪐</p>
-        <p class="font-display font-bold text-lg">Chưa chọn báo cáo nào</p>
-        <p class="sub-text text-xs max-w-md mx-auto">Dán 1 link YouTube tài chính phía trên để Gemini bóc ý chính theo format bạn chọn và phản biện đa chiều!</p>
-      </article>
-    </section>
-
-    <p class="text-center text-[11px] muted-text pt-2">
-      Lưu ý miễn trừ trách nhiệm: Toàn bộ nội dung phân tích chỉ mang tính chất tham khảo và học tập cá nhân, không phải lời khuyên đầu tư hay khuyến nghị mua/bán bất kỳ sản phẩm tài chính nào.
-    </p>
-  </main>
-
-  <!-- Gemini Key Settings Modal -->
-  <div id="key-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeKeyModal()">
-    <div class="glass-panel rounded-2xl p-5 w-full max-w-md space-y-4 shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-base">⚙️ Gemini API Key</h3>
-        <button onclick="closeKeyModal()" class="muted-text hover:text-amber-300">✕</button>
-      </div>
-      <p class="text-[11px] sub-text leading-relaxed">
-        Tự động <strong>dùng chung key</strong> với <code class="font-mono">english-shadowing-hub</code> (lưu riêng trong <code class="font-mono">localStorage</code> trên trình duyệt này — không bao giờ đẩy lên GitHub!).
-      </p>
-      <input id="k-input" type="password" placeholder="AIzaSy..." class="field-input w-full px-3 py-2 text-xs font-mono rounded-xl outline-none">
-      <div>
-        <label class="block text-[11px] muted-text mb-1">Model ưu tiên</label>
-        <select id="k-model" class="field-input w-full px-3 py-2 text-xs font-mono rounded-xl outline-none">
-          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Nhanh & nhẹ)</option>
-          <option value="gemini-3.6-flash">gemini-3.6-flash (Cân bằng)</option>
-          <option value="gemini-3.8-flash">gemini-3.8-flash (Sâu hơn)</option>
-          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-        </select>
-      </div>
-      <div class="flex justify-end gap-2">
-        <button onclick="closeKeyModal()" class="px-3.5 py-2 text-xs rounded-xl border border-amber-300/25">Hủy</button>
-        <button onclick="saveKey()" class="btn-scarf px-4 py-2 text-xs rounded-xl">Lưu Key</button>
-      </div>
-    </div>
-  </div>
-
+  <script>
+    window.TUTOR_CONFIG = {
+      id: 'finance',
+      shortName: 'finance',
+      emoji: '💰',
+      title: 'Finance & FIRE Debate Room',
+      subtitle: 'Phòng phản biện 1-1 cùng McKinsey Consultant / Harvard Professor — gửi link YouTube, gõ hoặc ghi âm tranh luận, lưu theo từng ngày học.',
+      sessionPrefix: 'Phiên Finance',
+      contextMode: 'youtube',
+      allowImage: true,
+      placeholder: 'Gõ quan điểm / câu hỏi phản biện hoặc bấm 🎙️ để nói (Enter gửi)…',
+      welcomeQuote: '“All forecasts are wrong—some reveal better assumptions.”',
+      welcomeTitle: 'Chào mừng vào phòng phản biện tài chính',
+      welcomeHtml: 'Dán một <strong>link YouTube</strong> tài chính / vĩ mô / FIRE ở thanh trên (nếu podcast dài, nhớ cắt đoạn VD <code>0:00 → 10:00</code> cho nhanh). Gõ hoặc bấm <strong>🎙️</strong> để tranh luận qua lại — sau buổi bấm <strong>💾 Lưu &amp; Tổng kết</strong> để cất gọn theo ngày học.',
+      tutorName: 'Partner (McKinsey / HBS)',
+      ttsLang: 'vi-VN',
+      ttsMode: 'plain',
+      temperature: 0.45,
+      videoKickoff: 'Hãy xem/nghe đoạn video YouTube đính kèm, sau đó: (1) BLUF tóm tắt luận điểm cốt lõi trong 3 gạch đầu dòng, (2) đưa ra góc nhìn & phản biện sắc bén của bạn (chỉ ra giả định ngầm, rủi ro, thiên kiến sống sót, khác biệt bối cảnh Mỹ vs Việt Nam nếu có), rồi (3) đặt đúng 1–2 câu hỏi hóc búa để tôi tranh luận lại với bạn.',
+      imageKickoff: 'Hãy đọc biểu đồ/bảng số liệu/ảnh đính kèm, tóm tắt ý chính (BLUF), phản biện các giả định ngầm hoặc rủi ro dễ hiểu sai, và hỏi lại tôi 1–2 câu sắc bén để thảo luận tiếp.',
+      starters: [
+        'Phản biện nhận định: “Mua nhà càng sớm càng tốt ở VN”',
+        'Lương 25–30tr ở TP.HCM có nên theo FIRE cực đoan?',
+        'Đánh giá rủi ro lạm phát & lãi suất thực hiện nay',
+        'Tại sao nhiều người thu nhập cao vẫn rỗng túi?'
+      ],
+      systemPrompt: [
+        'Bạn là Senior Engagement Manager ở McKinsey kiêm giảng viên tài chính cá nhân tại Harvard Business School (HBS), đang phản biện 1-1 bằng tiếng Việt với học viên thông minh, hướng tới FIRE.',
+        'Phong cách:',
+        '- Luôn BLUF (kết luận trước), cấu trúc MECE gọn gàng, đi thẳng vào trọng tâm.',
+        '- Tư duy phản biện nguyên lý gốc (First-Principles): bóc tách giả định ngầm (hidden assumptions), thiên kiến sống sót (survivorship bias), chi phí cơ hội và điểm gãy khi áp dụng vào Việt Nam (không gán số liệu Mỹ thành thống kê VN).',
+        '- Khi học viên gửi tin nhắn bằng giọng nói, hãy tóm lại ngắn gọn ý họ nói rồi phản biện trực diện (đồng ý điểm nào, bẻ điểm nào, thiếu dữ kiện gì).',
+        '- MỖI LƯỢT LUÔN KẾT THÚC bằng 1–2 câu hỏi ngắn, sắc, buộc học viên phải bảo vệ hoặc điều chỉnh lập luận ở lượt tiếp theo.',
+        'Ranh giới pháp lý bắt buộc:',
+        '- Tuyệt đối KHÔNG khuyến nghị mua/bán đích danh mã cổ phiếu, mã quỹ hay ETF cụ thể; chỉ phân tích theo nhóm tài sản (tiền gửi dự phòng, quỹ chỉ số rộng, trái phiếu...).',
+        '- Không cam kết mức sinh lời cố định; mọi con số lãi kép đều ghi rõ là “giả định minh họa”.',
+        '- Không tự xưng bằng cấp hay cụm quảng cáo phóng đại.',
+        'Cuối phản hồi đầu tiên về video mới, thêm 1 dòng ngắn: *Lưu ý: Góc nhìn tham khảo học tập, không phải lời khuyên đầu tư.*'
+      ].join('\n'),
+      recapPrompt: [
+        'Hãy tổng kết buổi phản biện tài chính dưới đây thành ghi chú gọn gàng để lưu theo ngày học, gồm đúng 4 mục Markdown:',
+        '### 1. Luận điểm cốt lõi (BLUF)',
+        '### 2. Giả định ngầm & Phản biện sắc nhất',
+        '### 3. Bối cảnh Việt Nam & Câu hỏi còn mở',
+        '### 4. Hành động thực tế (Adopt / Modify / Reject)',
+        'Giữ ngắn gọn, súc tích, không khuyến nghị đích danh mã cổ phiếu/quỹ.'
+      ].join('\n')
+    };
+  </script>
   <script src="../passcode.js?v=1"></script>
-  <script src="../theme.js?v=4"></script>
-  <script src="finance.js?v=4"></script>
+  <script src="../theme.js?v=5"></script>
+  <script src="../tutor.js?v=1"></script>
 </body>
 </html>

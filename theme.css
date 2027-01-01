@@ -111,6 +111,7 @@ body.theme-day .hero-canvas-img {
 .orbit-2 { animation: orbitFloat 7.4s ease-in-out infinite 1.1s; }
 .orbit-3 { animation: orbitFloat 5.8s ease-in-out infinite 2.2s; }
 .orbit-4 { animation: orbitFloat 6.9s ease-in-out infinite 0.7s; }
+.orbit-5 { animation: orbitFloat 6.5s ease-in-out infinite 1.6s; }
 
 /* True Planet Islands (NOT rectangular SaaS cards!) */
 .world-node {
@@ -191,6 +192,10 @@ body.theme-day .hero-canvas-img {
 .planet-finance {
   background: radial-gradient(circle at 32% 28%, #fde68a 0%, #d97706 48%, #065f46 100%);
   --glow: rgba(251, 191, 36, 0.52);
+}
+.planet-reading {
+  background: radial-gradient(circle at 32% 28%, #a7f3d0 0%, #0d9488 52%, #134e4a 100%);
+  --glow: rgba(45, 212, 191, 0.5);
 }
 
 /* Soft storybook ribbon badge */

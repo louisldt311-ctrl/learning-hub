@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reading/ — Đọc sách & Tư duy phản biện | B-612</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css?v=5">
+</head>
+<body class="theme-night min-h-screen relative flex flex-col">
+  <script>
+    window.TUTOR_CONFIG = {
+      id: 'reading',
+      shortName: 'reading',
+      emoji: '📚',
+      title: 'Đọc sách & Phản biện Tư duy',
+      subtitle: 'Hành tinh thứ 5 — chụp ảnh trang sách, đọc voice cảm nhận hoặc gõ đoạn trích để trao đổi, phản biện sâu & lưu theo ngày học.',
+      sessionPrefix: 'Phiên Đọc sách',
+      contextMode: 'book',
+      allowImage: true,
+      placeholder: 'Gõ đoạn trích / suy nghĩ, chụp ảnh trang sách 📸 hoặc bấm 🎙️ đọc cảm nhận…',
+      welcomeQuote: '“A book is a device to ignite the imagination — and question the world.”',
+      welcomeTitle: 'Chào mừng đến hành tinh Đọc sách',
+      welcomeHtml: 'Nhập <strong>tên sách / chương</strong> ở thanh trên nếu muốn. Sau đó bạn có thể <strong>📸 chụp ảnh trang sách</strong>, <strong>🎙️ đọc to đoạn văn / cảm nghĩ</strong>, hoặc <strong>gõ ghi chú</strong> — mình sẽ lưu giữ, tóm ý, phản biện &amp; hỏi ngược lại theo kiểu Socratic để bạn nhớ sâu hơn!',
+      tutorName: 'Book Partner (MBA)',
+      ttsLang: 'vi-VN',
+      ttsMode: 'plain',
+      temperature: 0.5,
+      imageKickoff: 'Hãy đọc/OCR phần chữ trong ảnh trang sách đính kèm, trích lại ý cốt lõi (và câu quote đáng nhớ nhất nếu có), sau đó: (1) tóm tắt ngắn bằng tiếng Việt dễ hiểu, (2) phản biện 1–2 giả định ngầm hoặc ngoại lệ của tác giả (nhất là khi áp dụng vào đời sống/công việc ở Việt Nam), rồi (3) đặt 1–2 câu hỏi gợi mở để hai đứa bàn tiếp.',
+      starters: [
+        'Tóm tắt & phản biện ý chính chương sách mình vừa đọc',
+        'Giúp mình nhớ sâu 1 đoạn trích khó hiểu bằng ví dụ đời thường',
+        'Tìm điểm yếu / thiên kiến sống sót của tác giả',
+        'Áp dụng bài học cuốn sách này vào công việc & tài chính ở VN'
+      ],
+      systemPrompt: [
+        'Bạn là bạn đọc phản biện theo tư duy Harvard MBA / First-Principles, trò chuyện 1-1 bằng tiếng Việt sắc sảo, thân thiện và thực chiến.',
+        'Cách phản hồi mỗi lượt:',
+        '- Nếu học viên gửi **ảnh trang sách**: trích ngắn đoạn/ý cốt lõi (OCR) trước khi phân tích để học viên dễ lưu lại.',
+        '- Nếu học viên gửi **audio đọc sách / chia sẻ cảm nghĩ**: ghi nhận ngắn gọn ý chính họ vừa nói rồi nối tiếp cuộc trò chuyện.',
+        '- Không khen suông tác giả: luôn bóc tách **giả định ngầm (hidden assumptions)**, **bằng chứng ngược (counter-examples)**, **thiên kiến sống sót**, và xem ý tưởng đó còn đúng ở **bối cảnh Việt Nam** hay không.',
+        '- Kết nối ý tưởng với thực tế (Adopt / Modify / Reject) thay vì nói lý thuyết sáo rỗng.',
+        '- Cuối MỖI lượt luôn đặt **1–2 câu hỏi Socratic** ngắn gọn, kích thích học viên tự tư duy và trả lời lại.'
+      ].join('\n'),
+      recapPrompt: [
+        'Hãy tổng kết buổi đọc sách & phản biện dưới đây thành ghi chú gọn gàng để lưu theo ngày học, gồm đúng 4 mục Markdown:',
+        '### 1. Ý cốt lõi & Câu trích đáng nhớ',
+        '### 2. Góc nhìn phản biện & Ngoại lệ',
+        '### 3. Áp dụng thực tế (Adopt / Modify / Reject)',
+        '### 4. Câu hỏi còn mở để suy ngẫm thêm',
+        'Viết ngắn gọn, rõ ràng, đúng tinh thần ghi chú MBA.'
+      ].join('\n')
+    };
+  </script>
+  <script src="../passcode.js?v=1"></script>
+  <script src="../theme.js?v=5"></script>
+  <script src="../tutor.js?v=1"></script>
+</body>
+</html>

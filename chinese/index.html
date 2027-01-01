@@ -3,72 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>chinese/ — B-612 Learning Hub</title>
+  <title>chinese/ — Gia sư Tiếng Trung 1-1 | B-612</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Sans+SC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css?v=5">
 </head>
 <body class="theme-night min-h-screen relative flex flex-col">
-  <header class="topbar sticky top-0 z-20 backdrop-blur-md">
-    <div class="max-w-4xl mx-auto px-5 py-3.5 flex items-center justify-between">
-      <a href="../index.html" class="flex items-center gap-2 text-xs font-bold text-amber-300 hover:underline">
-        <img src="../assets/hermit-prince.jpg" alt="Mascot" class="w-7 h-7 rounded-full object-cover ring-1 ring-amber-300/60">
-        ← Về B-612 Hub
-      </a>
-      <div class="flex items-center gap-2">
-        <code class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300">📁 chinese/</code>
-        <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1 rounded-full text-xs border border-amber-300/30 bg-amber-300/10">✨</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-5 py-8 space-y-6">
-    <div class="space-y-1.5">
-      <h1 class="font-display text-2xl sm:text-3xl font-bold">🇨🇳 Hành tinh Tiếng Trung</h1>
-      <p class="sub-text text-sm">Kho lưu trữ HSK, Pinyin, 4 thanh điệu, chữ Hán, video luyện nghe & sổ tay ghi chú.</p>
-    </div>
-
-    <section class="glass-panel rounded-2xl p-5 space-y-4">
-      <h2 class="font-display font-bold text-base">📌 Thêm bài học / link Tiếng Trung</h2>
-      <form id="add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-        <input id="item-title" required placeholder="VD: HSK 1 — Chào hỏi & Thanh điệu *" class="field-input sm:col-span-5 px-3 py-2 text-xs rounded-xl outline-none">
-        <input id="item-url" placeholder="Link YouTube / tài liệu (tùy chọn)" class="field-input sm:col-span-5 px-3 py-2 text-xs rounded-xl outline-none">
-        <button class="btn-gold sm:col-span-2 py-2 px-3 rounded-xl text-xs">+ Thêm</button>
-      </form>
-      <div id="list" class="space-y-2"></div>
-    </section>
-
-    <section class="glass-panel rounded-2xl p-5 space-y-2">
-      <h2 class="font-display font-bold text-base">📝 Ghi chú Pinyin / Chữ Hán / Mẫu câu</h2>
-      <textarea id="notes" rows="9" placeholder="你好 (nǐ hǎo) — Xin chào..." class="field-input w-full p-3.5 text-sm rounded-xl outline-none"></textarea>
-    </section>
-  </main>
-
-  <script src="../passcode.js?v=1"></script>
-  <script src="../theme.js"></script>
   <script>
-    const KEY = 'lh_pillar_chinese', NKEY = 'lh_notes_chinese';
-    let items = JSON.parse(localStorage.getItem(KEY) || '[]');
-    const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    function render() {
-      const box = document.getElementById('list');
-      box.innerHTML = items.length ? items.map((it, i) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/15 border border-amber-200/15 text-xs">
-          ${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="font-bold text-amber-300 hover:underline truncate">${esc(it.title)} ↗</a>` : `<span class="font-semibold truncate">${esc(it.title)}</span>`}
-          <button onclick="del(${i})" class="muted-text hover:text-rose-400">✕</button>
-        </div>`).join('') : `<p class="text-xs muted-text italic">Chưa có bài học nào — thêm dần ở phía trên nhé.</p>`;
-    }
-    window.del = i => { items.splice(i,1); localStorage.setItem(KEY, JSON.stringify(items)); render(); };
-    const t = document.getElementById('item-title'), u = document.getElementById('item-url');
-    document.getElementById('add-form').onsubmit = e => {
-      e.preventDefault();
-      items.unshift({ title: t.value.trim(), url: u.value.trim() });
-      localStorage.setItem(KEY, JSON.stringify(items)); e.target.reset(); render();
+    window.TUTOR_CONFIG = {
+      id: 'chinese',
+      shortName: 'chinese',
+      emoji: '🇨🇳',
+      title: 'Gia sư Tiếng Trung 1-1',
+      subtitle: 'Học & luyện nói tiếng Trung qua lại — Hán tự, Pinyin, 4 thanh điệu, sửa phát âm qua micro, chụp ảnh chữ Hán & lưu theo ngày học.',
+      sessionPrefix: 'Buổi Tiếng Trung',
+      contextMode: 'none',
+      allowImage: true,
+      placeholder: 'Gõ tiếng Trung / Pinyin / câu hỏi, chụp ảnh chữ Hán hoặc bấm 🎙️ luyện nói…',
+      welcomeQuote: '“千里之行，始于足下 — A journey of a thousand miles begins with a single step.”',
+      welcomeTitle: 'Chào cậu — hôm nay mình học tiếng Trung nha!',
+      welcomeHtml: 'Cậu có thể chọn một chủ đề gợi ý bên dưới để tớ chủ động dạy, <strong>gõ chữ / câu muốn dịch</strong>, <strong>chụp ảnh biển hiệu / trang sách tiếng Trung</strong>, hoặc bấm <strong>🎙️</strong> đọc thử để tớ sửa thanh điệu &amp; phát âm nhé!',
+      tutorName: 'Lǎoshī AI (老师)',
+      ttsLang: 'zh-CN',
+      ttsMode: 'cjk',
+      temperature: 0.5,
+      imageKickoff: 'Hãy đọc chữ Hán trong ảnh đính kèm, trích ra các từ/câu chính theo định dạng: Hán tự — Pinyin (có dấu thanh điệu) — Nghĩa tiếng Việt, giải thích ngắn điểm ngữ pháp/từ vựng thú vị, rồi hỏi tôi 1 câu thực hành.',
+      starters: [
+        'Dạy tớ 1 bài mới hôm nay (từ vựng + hội thoại ngắn)',
+        'Luyện gọi món quán ăn / trà sữa (HSK 1–2)',
+        'Phân biệt 4 thanh điệu & cặp âm dễ nhầm (z/c/s vs zh/ch/sh)',
+        'Giao tiếp công sở / họp ngắn bằng tiếng Trung'
+      ],
+      systemPrompt: [
+        'Bạn là gia sư tiếng Trung bản xứ thân thiện, dạy giỏi bằng tiếng Việt (xưng “tớ” / “mình” - “cậu” hoặc “bạn” tự nhiên, khích lệ).',
+        'Nguyên tắc dạy mỗi lượt:',
+        '- Luôn trình bày từ/câu tiếng Trung theo chuẩn: **Hán tự** (`Pinyin có dấu thanh điệu`) — *Nghĩa tiếng Việt*.',
+        '- Chủ động dạy từng miếng nhỏ vừa nuốt (3–5 từ mới hoặc 1 mẫu câu + hội thoại ngắn 2–4 câu) để học viên không bị ngợp.',
+        '- Nếu học viên gửi **audio ghi âm**, hãy chép lại điều bạn nghe được (Hán tự + Pinyin), khen điểm đúng, và chỉ rõ **thanh điệu / phụ âm / nguyên âm** nào bị lệch cần sửa (VD: thanh 2 chưa lên, thanh 3 đọc chưa trầm, nhầm zh/z).',
+        '- Nếu học viên gửi **ảnh**, đọc chữ Hán trong ảnh rồi giải nghĩa & dạy cách dùng.',
+        '- Cuối MỖI lượt luôn có **1 bài tập nhỏ / câu hỏi thực hành** (yêu cầu học viên gõ lại hoặc bấm micro đọc câu trả lời) để hai đứa tương tác qua lại.',
+        '- Khi học viên nói “dạy tớ bài mới”, hãy tự chọn chủ đề thực tế hữu ích (đời sống, du lịch, cà phê, công việc, mua sắm, hỏi đường...) phù hợp trình độ nhập môn–HSK 2/3 trừ khi học viên yêu cầu cấp cao hơn.'
+      ].join('\n'),
+      recapPrompt: [
+        'Hãy tổng kết buổi học tiếng Trung dưới đây thành sổ tay gọn gàng để lưu theo ngày học, gồm đúng 3 mục Markdown:',
+        '### 1. Từ vựng mới (Hán tự — Pinyin — Nghĩa)',
+        '### 2. Mẫu câu / Ngữ pháp & Lỗi phát âm cần nhớ',
+        '### 3. Bài tập nhỏ để ôn buổi tới',
+        'Đảm bảo mọi chữ Hán đều kèm Pinyin có dấu thanh điệu.'
+      ].join('\n')
     };
-    const notes = document.getElementById('notes');
-    notes.value = localStorage.getItem(NKEY) || '';
-    notes.addEventListener('input', () => localStorage.setItem(NKEY, notes.value));
-    render();
   </script>
+  <script src="../passcode.js?v=1"></script>
+  <script src="../theme.js?v=5"></script>
+  <script src="../tutor.js?v=1"></script>
 </body>
 </html>
