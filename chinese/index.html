@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>chinese/ — Gia sư Tiếng Trung 1-1 | B-612</title>
+  <title>chinese/ — Lớp học HSK 1 & Gia sư Tiếng Trung | B-612</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,12 @@
   <link rel="stylesheet" href="../theme.css?v=5">
 </head>
 <body class="theme-night min-h-screen relative flex flex-col">
-  <div id="tutor-root"></div>
+  <!-- Tab 1: HSK 1 Online Classroom -->
+  <div id="hsk-classroom"></div>
+
+  <!-- Tab 2: 1-1 AI Chinese Tutor -->
+  <div id="tutor-root" class="hidden"></div>
+
   <script>
     window.TUTOR_CONFIG = {
       id: 'chinese',
@@ -59,5 +64,7 @@
   <script src="../passcode.js?v=1"></script>
   <script src="../theme.js?v=5"></script>
   <script src="../tutor.js?v=2"></script>
+  <script src="hsk1-data.js?v=1"></script>
+  <script src="classroom.js?v=1"></script>
 </body>
 </html>
