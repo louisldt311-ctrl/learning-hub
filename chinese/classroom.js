@@ -31,34 +31,89 @@
     return LESSONS.filter(l => progress[l.id]?.done).length;
   }
 
-  function speakZh(text) {
+  let currentAudio = null;
+  const audioCache = new Map();
+
+  function stopAudio() {
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.currentTime = 0; } catch {}
+      currentAudio = null;
+    }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+
+  function buildZhTtsUrl(text) {
+    const q = encodeURIComponent(String(text || '').trim().slice(0, 180));
+    return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=zh-CN&q=${q}`;
+  }
+
+  function speakZhFallback(text, onDone) {
     const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
+    if (!synth) { onDone && onDone(); return; }
     const u = new SpeechSynthesisUtterance(String(text || ''));
     u.lang = 'zh-CN';
     const v = synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('zh') && /natural|neural|online|google|xiaoxiao|ting-ting/i.test(x.name))
       || synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('zh'));
     if (v) u.voice = v;
     u.rate = slowMode ? 0.68 : 0.9;
+    u.onend = () => { onDone && onDone(); };
+    u.onerror = () => { onDone && onDone(); };
     synth.speak(u);
   }
 
+  function resolveLocalAudio(text, preferMale) {
+    const map = window.HSK1_AUDIO_MAP || {};
+    if (preferMale && map[`M:${text}`]) return map[`M:${text}`];
+    return map[text] || null;
+  }
+
+  function playZhAudio(text, onDone, preferMale = false) {
+    const clean = String(text || '').trim();
+    if (!clean) { onDone && onDone(); return; }
+    stopAudio();
+    const localUrl = resolveLocalAudio(clean, preferMale);
+    const url = localUrl || audioCache.get(clean) || buildZhTtsUrl(clean);
+    if (!localUrl) audioCache.set(clean, url);
+    const a = new Audio();
+    if (!localUrl) a.referrerPolicy = 'no-referrer';
+    a.src = url;
+    a.playbackRate = slowMode ? 0.74 : 1.0;
+    currentAudio = a;
+    a.onended = () => { if (currentAudio === a) currentAudio = null; onDone && onDone(); };
+    a.onerror = () => {
+      if (currentAudio === a) currentAudio = null;
+      if (localUrl) {
+        // Fallback to Google TTS if local MP3 failed
+        const fb = new Audio();
+        fb.referrerPolicy = 'no-referrer';
+        fb.src = buildZhTtsUrl(clean);
+        fb.playbackRate = slowMode ? 0.74 : 0.96;
+        currentAudio = fb;
+        fb.onended = () => { if (currentAudio === fb) currentAudio = null; onDone && onDone(); };
+        fb.onerror = () => { if (currentAudio === fb) currentAudio = null; speakZhFallback(clean, onDone); };
+        fb.play().catch(() => { if (currentAudio === fb) currentAudio = null; speakZhFallback(clean, onDone); });
+      } else {
+        speakZhFallback(clean, onDone);
+      }
+    };
+    a.play().catch(() => {
+      if (currentAudio === a) currentAudio = null;
+      speakZhFallback(clean, onDone);
+    });
+  }
+
+  function speakZh(text, preferMale = false) {
+    playZhAudio(text, null, preferMale);
+  }
+
   function playDialogue(lines) {
-    const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
+    stopAudio();
     let i = 0;
     const next = () => {
       if (i >= lines.length) return;
-      const u = new SpeechSynthesisUtterance(lines[i].hanzi);
-      u.lang = 'zh-CN';
-      const v = synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('zh') && /natural|neural|online|google/i.test(x.name))
-        || synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('zh'));
-      if (v) u.voice = v;
-      u.rate = slowMode ? 0.68 : 0.9;
-      u.onend = () => { i++; setTimeout(next, 350); };
-      synth.speak(u);
+      const idx = i;
+      const line = lines[i++];
+      playZhAudio(line.hanzi, () => setTimeout(next, 280), idx % 2 === 1);
     };
     next();
   }
@@ -207,7 +262,7 @@
                 <div class="max-w-[90%] sm:max-w-[78%] rounded-2xl p-3.5 border ${i % 2 === 0 ? 'border-amber-300/20 bg-black/15 rounded-bl-sm' : 'border-rose-300/30 bg-rose-500/10 rounded-br-sm'} space-y-1">
                   <div class="flex items-center justify-between gap-3">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">${esc(line.speaker)}</span>
-                    <button data-say="${esc(line.hanzi)}" class="hsk-say text-sm hover:scale-110 transition-transform" title="Nghe câu này">🔊</button>
+                    <button data-say="${esc(line.hanzi)}" data-male="${i % 2 === 1 ? '1' : ''}" class="hsk-say text-sm hover:scale-110 transition-transform" title="Nghe câu này">🔊</button>
                   </div>
                   <p class="hanzi-font text-lg font-bold">${esc(line.hanzi)}</p>
                   ${showPinyin ? `<p class="text-xs font-mono text-amber-200">${esc(line.pinyin)}</p>` : ''}
@@ -333,7 +388,7 @@
       step = b.dataset.step;
       renderClassroom();
     }));
-    root.querySelectorAll('.hsk-say').forEach(b => b.addEventListener('click', () => speakZh(b.dataset.say)));
+    root.querySelectorAll('.hsk-say').forEach(b => b.addEventListener('click', () => speakZh(b.dataset.say, b.dataset.male === '1')));
     root.querySelector('#hsk-play-all')?.addEventListener('click', () => playDialogue(lesson.dialogue));
     root.querySelector('#tog-pinyin').addEventListener('click', () => { showPinyin = !showPinyin; renderClassroom(); });
     root.querySelector('#tog-vi').addEventListener('click', () => { showVi = !showVi; renderClassroom(); });

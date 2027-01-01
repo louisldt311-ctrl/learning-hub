@@ -490,22 +490,44 @@
     box.scrollTop = box.scrollHeight;
   }
 
+  let _zhAudio = null;
   function speak(text) {
     const synth = window.speechSynthesis;
-    if (!synth) return;
-    synth.cancel();
+    if (_zhAudio) { try { _zhAudio.pause(); } catch {} _zhAudio = null; }
+    if (synth) synth.cancel();
     let clean = String(text || '').replace(/[#*`✦]/g, '').replace(/\s+/g, ' ').trim();
     let lang = CFG.ttsLang || 'vi-VN';
     if (CFG.ttsMode === 'cjk') {
       const cjk = clean.match(/[\u3400-\u9fff\uff0c\u3002\uff1f\uff01]+/g);
-      if (cjk && cjk.length) { clean = cjk.join('，'); lang = 'zh-CN'; }
+      if (cjk && cjk.length) {
+        clean = cjk.join('，').slice(0, 180);
+        lang = 'zh-CN';
+        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=zh-CN&q=${encodeURIComponent(clean)}`;
+        const a = new Audio();
+        a.referrerPolicy = 'no-referrer';
+        a.src = url;
+        a.playbackRate = 0.94;
+        _zhAudio = a;
+        a.onended = () => { if (_zhAudio === a) _zhAudio = null; };
+        a.onerror = () => {
+          if (_zhAudio === a) _zhAudio = null;
+          if (!synth) return;
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'zh-CN';
+          u.rate = 0.85;
+          synth.speak(u);
+        };
+        a.play().catch(() => a.onerror && a.onerror());
+        return;
+      }
     }
+    if (!synth) return;
     const u = new SpeechSynthesisUtterance(clean.slice(0, 1800));
     u.lang = lang;
     const v = synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()) && /natural|neural|online|google/i.test(x.name))
       || synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
     if (v) u.voice = v;
-    u.rate = lang === 'zh-CN' ? 0.8 : 1;
+    u.rate = lang === 'zh-CN' ? 0.85 : 1;
     synth.speak(u);
   }
 
