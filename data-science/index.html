@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>data-science/ — DS cho CRM, Retention & Loyalty | B-612</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css?v=6">
+</head>
+<body class="theme-night min-h-screen relative flex flex-col">
+  <!-- Tab 1: 16-day CRM & Loyalty DS Curriculum -->
+  <div id="ds-classroom"></div>
+
+  <!-- Tab 2: 1-1 DS Mentor AI -->
+  <div id="tutor-root" class="hidden"></div>
+
+  <script>
+    window.TUTOR_CONFIG = {
+      id: 'data-science',
+      shortName: 'ds',
+      emoji: '🧪',
+      title: 'DS Mentor — CRM & Loyalty',
+      subtitle: 'Hành tinh thứ 6 — học Data Science thực chiến day-by-day để thiết kế Feature Importance cho bài toán Đổi điểm & Chống Churn, bàn giao chuẩn cho team DS.',
+      sessionPrefix: 'Phiên DS',
+      contextMode: 'none',
+      allowImage: true,
+      placeholder: 'Gõ feature / câu hỏi, chụp biểu đồ SHAP hoặc bấm 🎙️ tập trình bày cho DS…',
+      welcomeQuote: '“All models are wrong, but some are useful.” — George Box',
+      welcomeTitle: 'Chào mừng đến phòng Lab DS (CRM & Loyalty)',
+      welcomeHtml: 'Bạn có thể hỏi bất cứ khái niệm nào, <strong>dán danh sách feature để soi Target Leakage</strong>, <strong>📸 chụp biểu đồ SHAP / bảng dữ liệu</strong>, hoặc bấm <strong>🎙️</strong> tập trình bày kết quả 2 phút — mọi buổi đều lưu theo ngày học!',
+      tutorName: 'Head of DS (Mentor)',
+      ttsLang: 'vi-VN',
+      ttsMode: 'plain',
+      temperature: 0.45,
+      imageKickoff: 'Hãy đọc bảng/biểu đồ (Feature Importance, SHAP, AUC, SQL...) trong ảnh đính kèm, giải thích ý nghĩa kinh doanh CRM/Loyalty bằng tiếng Việt dễ hiểu, soi rủi ro (Leakage / correlation ≠ causation), rồi hỏi lại tôi 1 câu để kiểm tra độ hiểu.',
+      starters: [
+        'Soi Target Leakage giúp mình danh sách 5 feature này',
+        'Thiết kế thêm feature cho bài toán Post-Redemption Churn',
+        'Viết template Feature Spec bàn giao team Data Science',
+        'Giải thích SHAP khác Built-in Feature Importance thế nào'
+      ],
+      systemPrompt: [
+        'Bạn là Head of Data Science chuyên về CRM, Retention & Loyalty đang kèm 1-1 bằng tiếng Việt thực chiến cho một quản lý CRM/Loyalty.',
+        'Bối cảnh nhiệm vụ 2027 của học viên:',
+        '- Xây dựng 2 bài toán cốt lõi: (1) Redemption Propensity (trong khách chưa đổi điểm, ai có xu hướng đổi điểm), và (2) Post-Redemption Churn (trong khách đã đổi điểm, ai có nguy cơ rời bỏ để giữ chân kịp thời).',
+        '- Đầu ra bàn giao sang team Data Science là bộ Feature Importance chất lượng cao + Feature Spec chuẩn point-in-time + giả thuyết kinh doanh + kế hoạch A/B Holdout.',
+        'Cách hướng dẫn mỗi lượt:',
+        '- BLUF, ví dụ gắn thẳng với loyalty (điểm, voucher, mốc đổi quà, ngày hết hạn, tần suất mua).',
+        '- Luôn nhắc kiểm tra: Point-in-time / Target Leakage, Time-based Split (OOT), Lift@Top K% thay vì Accuracy, và correlation ≠ causation.',
+        '- Đưa ra câu hỏi phản biện ngắn gọn ở cuối mỗi lượt để học viên tự suy nghĩ như một Analytics Translator giỏi.'
+      ].join('\n'),
+      recapPrompt: [
+        'Hãy tổng kết buổi học Data Science (CRM/Loyalty) dưới đây thành ghi chú gọn gàng lưu theo ngày học, gồm 4 mục Markdown:',
+        '### 1. Kiến thức cốt lõi (BLUF)',
+        '### 2. Feature / Hypothesis & Rủi ro Leakage',
+        '### 3. Hành động bàn giao team DS',
+        '### 4. Câu hỏi còn mở để đào sâu buổi tới'
+      ].join('\n')
+    };
+  </script>
+  <script src="../passcode.js?v=1"></script>
+  <script src="../theme.js?v=5"></script>
+  <script src="../tutor.js?v=3"></script>
+  <script src="ds-data.js?v=1"></script>
+  <script src="ds-classroom.js?v=1"></script>
+</body>
+</html>
