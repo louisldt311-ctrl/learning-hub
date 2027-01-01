@@ -219,7 +219,12 @@
 
   // ---------- Shell ----------
   function renderShell() {
-    const root = document.getElementById('tutor-root');
+    let root = document.getElementById('tutor-root');
+    if (!root) {
+      root = document.createElement('div');
+      root.id = 'tutor-root';
+      document.body.prepend(root);
+    }
     root.innerHTML = `
       <div id="t-toast" class="fixed bottom-5 right-5 z-[9995] px-4 py-2.5 rounded-xl bg-amber-300 text-indigo-950 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all translate-y-2"></div>
 
@@ -506,12 +511,13 @@
 
   function renderStarters() {
     const box = document.getElementById('t-starters');
-    box.innerHTML = (CFG.starters || []).map((st, i) =>
+    const items = (CFG.starters || []).map(st => typeof st === 'string' ? { label: st, text: st } : st);
+    box.innerHTML = items.map((st, i) =>
       `<button data-i="${i}" class="t-starter px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border border-amber-300/30 bg-amber-300/10 hover:bg-amber-300/20">${esc(st.label)}</button>`
     ).join('');
     box.querySelectorAll('.t-starter').forEach(b => b.addEventListener('click', () => {
       const inp = document.getElementById('t-input');
-      inp.value = CFG.starters[+b.dataset.i].text;
+      inp.value = items[+b.dataset.i].text;
       inp.focus();
     }));
   }
